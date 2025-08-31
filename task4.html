@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List with Deadline</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .todo-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 420px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    input, button {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #f9f9f9;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+    }
+    li.completed .task-text {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .delete-btn {
+      background: red;
+      border: none;
+      color: white;
+      padding: 5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .delete-btn:hover {
+      background: darkred;
+    }
+    .meta {
+      font-size: 12px;
+      color: gray;
+      margin-top: 4px;
+    }
+    .deadline {
+      font-weight: bold;
+      color: #d9534f;
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <h2>📌 To-Do List with Deadlines</h2>
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Enter task...">
+      <input type="datetime-local" id="deadlineInput">
+      <button onclick="addTask()">Add Task</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const deadlineInput = document.getElementById("deadlineInput");
+    const taskList = document.getElementById("taskList");
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      const deadline = deadlineInput.value;
+
+      if (taskText === "" || deadline === "") {
+        alert("Please enter a task and select a deadline.");
+        return;
+      }
+
+      const li = document.createElement("li");
+
+      // Current date & time (task creation)
+      const now = new Date();
+      const createdAt = now.toLocaleString();
+
+      const deadlineDate = new Date(deadline);
+      const deadlineStr = deadlineDate.toLocaleString();
+
+      li.innerHTML = `
+        <div class="top-row">
+          <span class="task-text" onclick="toggleComplete(this)">${taskText}</span>
+          <button class="delete-btn" onclick="deleteTask(this)">X</button>
+        </div>
+        <div class="meta">Created: ${createdAt}</div>
+        <div class="meta deadline">Deadline: ${deadlineStr}</div>
+      `;
+
+      taskList.appendChild(li);
+
+      // Reset inputs
+      taskInput.value = "";
+      deadlineInput.value = "";
+    }
+
+    function toggleComplete(task) {
+      task.parentElement.parentElement.classList.toggle("completed");
+    }
+
+    function deleteTask(button) {
+      button.parentElement.parentElement.remove();
+    }
+
+    taskInput.addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        addTask();
+      }
+    });
+  </script>
+</body>
+</html>
